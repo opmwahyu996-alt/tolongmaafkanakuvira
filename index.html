@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maaf Vira ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:linear-gradient(-45deg,#0a0a1f,#1d1147,#331066,#0a0a1f);
+background-size:400% 400%;
+animation:bg 10s ease infinite;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.card{
+width:90%;
+max-width:700px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(10px);
+padding:30px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 0 30px rgba(255,215,0,0.2);
+z-index:10;
+}
+
+h1{
+color:#ffd700;
+margin-bottom:20px;
+text-shadow:0 0 15px #ffd700;
+}
+
+p{
+line-height:1.9;
+font-size:18px;
+}
+
+button{
+margin-top:25px;
+padding:12px 30px;
+border:none;
+border-radius:30px;
+background:#ffd700;
+font-weight:bold;
+cursor:pointer;
+}
+
+.star{
+position:absolute;
+color:#ffd700;
+animation:fall linear infinite;
+pointer-events:none;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-100px) rotate(0deg);
+opacity:1;
+}
+100%{
+transform:translateY(110vh) rotate(360deg);
+opacity:0;
+}
+}
+
+#message{
+display:none;
+margin-top:20px;
+color:#ffd700;
+font-weight:bold;
+font-size:20px;
+}
+</style>
+</head>
+<body>
+
+<audio id="music" autoplay loop>
+<source src="give-me-your-forever.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+<h1>❤️ Maaf Vira ❤️</h1>
+
+<p>
+Aku ingin meminta maaf karena sudah membuat bintang kita berkurang.<br><br>
+
+Mungkin saat bermain aku banyak melakukan kesalahan dan tidak bermain sebaik yang seharusnya.<br><br>
+
+Aku juga merasa telah menjadi beban untuk tim dan untukmu.<br><br>
+
+Maaf jika karena kesalahanku kemenangan yang kita harapkan tidak tercapai.<br><br>
+
+Terima kasih karena tetap sabar dan mau bermain bersamaku.<br><br>
+
+Aku akan berusaha menjadi lebih baik lagi ke depannya. ❤️
+
+Jadi Maafkan Aku 😭
+</p>
+
+<button onclick="showMessage()">Klik Jika Memaafkan ❤️</button>
+
+<div id="message">
+Terima kasih Vira ❤️
+</div>
+</div>
+
+<script>
+
+const music=document.getElementById("music");
+
+function startMusic(){
+music.play().catch(()=>{});
+}
+
+document.addEventListener("click",startMusic,{once:true});
+document.addEventListener("touchstart",startMusic,{once:true});
+
+for(let i=0;i<80;i++){
+
+let star=document.createElement("div");
+
+star.className="star";
+star.innerHTML="⭐";
+
+star.style.left=Math.random()*100+"%";
+star.style.fontSize=(15+Math.random()*20)+"px";
+star.style.animationDuration=(4+Math.random()*8)+"s";
+
+document.body.appendChild(star);
+}
+
+function showMessage(){
+document.getElementById("message").style.display="block";
+}
+
+</script>
+
+</body>
+</html>
